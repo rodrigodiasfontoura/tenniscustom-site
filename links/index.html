@@ -61,6 +61,16 @@ src="https://www.facebook.com/tr?id=211037735925160&ev=PageView&noscript=1"/></n
   .logo-mark-img { width: 48px; height: 48px; border-radius: 12px; display: block; box-shadow: 0 0 28px rgba(56,189,248,0.4); }
   .logo-name { font-family: 'Fraunces', serif; font-weight: 500; font-size: 24px; color: var(--text); letter-spacing: -0.01em; }
   .tagline { font-size: 15px; color: var(--text-dim); max-width: 340px; margin: 0 auto; }
+  .lang-switch {
+    position: absolute; top: 10px; right: 20px; display: flex; gap: 2px;
+    background: rgba(255,255,255,0.04); padding: 3px; border-radius: 100px;
+    border: 1px solid var(--border-soft); font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  }
+  .lang-switch button {
+    appearance: none; -webkit-appearance: none; border: 0; background: none; cursor: pointer;
+    padding: 5px 10px; border-radius: 100px; color: var(--text-dim); font: inherit; letter-spacing: 0.05em;
+  }
+  .lang-switch button[aria-pressed="true"] { background: var(--primary); color: var(--bg); font-weight: 600; }
   .download {
     background: linear-gradient(180deg, rgba(56,189,248,0.06), rgba(56,189,248,0.02));
     border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; margin-bottom: 36px;
@@ -122,69 +132,73 @@ src="https://www.facebook.com/tr?id=211037735925160&ev=PageView&noscript=1"/></n
 </head>
 <body>
   <div class="wrap">
+    <div class="lang-switch" id="lang-switch">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
     <div class="top">
       <a href="/" class="logo">
         <img src="./logos/app-icon.png" alt="Tennis Custom" class="logo-mark-img" />
         <span class="logo-name">Tennis Custom</span>
       </a>
-      <p class="tagline">Calcule o efeito de chumbo, cordas e acessórios na sua raquete.</p>
+      <p class="tagline" data-i18n="tagline">Calcule o efeito de chumbo, cordas e acessórios na sua raquete.</p>
     </div>
 
     <div class="download">
-      <div class="download-label">Baixe o app</div>
+      <div class="download-label" data-i18n="download">Baixe o app</div>
       <div class="store-buttons" id="store-buttons">
-        <a id="apple-btn" href="https://apps.apple.com/app/apple-store/id6761192994?pt=128635517&ct=site_bio_links&mt=8" target="_blank" rel="noopener" class="store-btn" aria-label="Baixar na App Store" data-store="apple">
-          <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Baixar na App Store" />
+        <a id="apple-btn" href="https://apps.apple.com/app/apple-store/id6761192994?pt=128635517&ct=site_bio_links&mt=8" target="_blank" rel="noopener" class="store-btn" aria-label="Baixar na App Store" data-i18n-aria="aria_apple" data-store="apple">
+          <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Baixar na App Store" data-i18n-alt="aria_apple" />
         </a>
-        <a id="google-btn" href="https://play.google.com/store/apps/details?id=com.tenniscustom.app&referrer=utm_source%3Dsite%26utm_medium%3Dbio%26utm_campaign%3Dlinks" target="_blank" rel="noopener" class="store-btn" aria-label="Disponível no Google Play" data-store="google">
-          <img src="../screens/google-play-badge.svg" alt="Disponível no Google Play" />
+        <a id="google-btn" href="https://play.google.com/store/apps/details?id=com.tenniscustom.app&referrer=utm_source%3Dsite%26utm_medium%3Dbio%26utm_campaign%3Dlinks" target="_blank" rel="noopener" class="store-btn" aria-label="Disponível no Google Play" data-i18n-aria="aria_google" data-store="google">
+          <img src="../screens/google-play-badge.svg" alt="Disponível no Google Play" data-i18n-alt="aria_google" />
         </a>
       </div>
     </div>
 
-    <div class="divider"><span>Parceiros</span></div>
+    <div class="divider"><span data-i18n="partners">Parceiros</span></div>
 
     <div class="partners">
       <a href="https://www.prospin.com.br/?coupon_code=TennisCustom10" target="_blank" rel="noopener" class="partner" data-partner="pro_spin">
         <img src="./logos/prospin.png" alt="Pró Spin" class="partner-logo" />
         <div class="partner-foot">
-          <span class="partner-desc">Equipamentos de tênis &middot; 10% OFF com TennisCustom10</span>
+          <span class="partner-desc" data-i18n="desc_prospin">Equipamentos de tênis &middot; 10% OFF com TennisCustom10</span>
           <span class="arrow">&rarr;</span>
         </div>
       </a>
       <a href="https://toroline.refr.cc/default/u/rodrigofontoura" target="_blank" rel="noopener" class="partner" data-partner="toroline">
         <img src="./logos/toroline.png" alt="Toroline" class="partner-logo" />
         <div class="partner-foot">
-          <span class="partner-desc">Cordas do Tennis Custom LAB &middot; 10% OFF pelo link</span>
+          <span class="partner-desc" data-i18n="desc_toroline">Cordas do Tennis Custom LAB &middot; 10% OFF pelo link</span>
           <span class="arrow">&rarr;</span>
         </div>
       </a>
       <a href="https://www.grandslamart.com.br" target="_blank" rel="noopener" class="partner" data-partner="grand_slam_art">
         <img src="./logos/grandslam.png" alt="Grand Slam Art" class="partner-logo" />
         <div class="partner-foot">
-          <span class="partner-desc">Quadros e expositores &middot; 5% OFF com TENNISCUSTOM5</span>
+          <span class="partner-desc" data-i18n="desc_grandslam">Quadros e expositores &middot; 5% OFF com TENNISCUSTOM5</span>
           <span class="arrow">&rarr;</span>
         </div>
       </a>
       <a href="https://www.ersa-stringers.com.br" target="_blank" rel="noopener" class="partner" data-partner="ersa">
         <img src="./logos/ersa.png" alt="ERSA South America" class="partner-logo" />
         <div class="partner-foot">
-          <span class="partner-desc">Encordoamento e customização profissional</span>
+          <span class="partner-desc" data-i18n="desc_ersa">Encordoamento e customização profissional</span>
           <span class="arrow">&rarr;</span>
         </div>
       </a>
     </div>
 
-    <p class="affiliate-note">Alguns links acima são de parceria e podem gerar comissão.</p>
+    <p class="affiliate-note" data-i18n="affiliate">Alguns links acima são de parceria e podem gerar comissão.</p>
 
     <a href="mailto:partnership@tenniscustom.app" class="partnership">
       <img src="./logos/app-icon.png" alt="" class="partnership-logo" />
-      <span class="partnership-text">Partnership <span class="partnership-sub">— seja um parceiro</span></span>
+      <span class="partnership-text">Partnership <span class="partnership-sub" data-i18n="partnership_sub">— seja um parceiro</span></span>
     </a>
 
     <div class="footer">
       <a href="https://instagram.com/tennis.custom" target="_blank" rel="noopener">@tennis.custom</a>
-      <div class="signature">Calcule. Ajuste. Compare.</div>
+      <div class="signature" data-i18n="signature">Calcule. Ajuste. Compare.</div>
     </div>
   </div>
 
@@ -227,5 +241,67 @@ src="https://www.facebook.com/tr?id=211037735925160&ev=PageView&noscript=1"/></n
       }
     })();
   </script>
+<script>
+  // Idioma da pagina. O portugues e o que esta no HTML; o ingles vem deste dicionario.
+  (function () {
+    var EN = {
+      tagline: 'See what lead tape, strings and accessories do to your racquet.',
+      download: 'Get the app',
+      partners: 'Partners',
+      desc_prospin: 'Tennis gear &middot; 10% OFF with TennisCustom10',
+      desc_toroline: 'Strings from the Tennis Custom LAB &middot; 10% OFF through this link',
+      desc_grandslam: 'Frames and display cases &middot; 5% OFF with TENNISCUSTOM5',
+      desc_ersa: 'Professional stringing and customization',
+      affiliate: 'Some links above are partner links and may earn a commission.',
+      partnership_sub: '&mdash; become a partner',
+      signature: 'Calculate. Adjust. Compare.',
+      aria_apple: 'Download on the App Store',
+      aria_google: 'Get it on Google Play'
+    };
+    var PT = {};
+    var texts = document.querySelectorAll('[data-i18n]');
+    var arias = document.querySelectorAll('[data-i18n-aria]');
+    var alts = document.querySelectorAll('[data-i18n-alt]');
+    Array.prototype.forEach.call(texts, function (el) { PT[el.getAttribute('data-i18n')] = el.innerHTML; });
+    Array.prototype.forEach.call(arias, function (el) { PT[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
+
+    function apply(lang) {
+      var dict = lang === 'en' ? EN : PT;
+      Array.prototype.forEach.call(texts, function (el) {
+        var v = dict[el.getAttribute('data-i18n')];
+        if (v) { el.innerHTML = v; }
+      });
+      Array.prototype.forEach.call(arias, function (el) {
+        var v = dict[el.getAttribute('data-i18n-aria')];
+        if (v) { el.setAttribute('aria-label', v); }
+      });
+      Array.prototype.forEach.call(alts, function (el) {
+        var v = dict[el.getAttribute('data-i18n-alt')];
+        if (v) { el.setAttribute('alt', v); }
+      });
+      document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
+      var btns = document.querySelectorAll('#lang-switch button');
+      Array.prototype.forEach.call(btns, function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+      });
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem('tcLang'); } catch (e) {}
+    var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+    apply(saved || (nav.indexOf('pt') === 0 ? 'pt' : 'en'));
+
+    var sw = document.getElementById('lang-switch');
+    if (sw) {
+      sw.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-lang]');
+        if (!b) { return; }
+        var l = b.getAttribute('data-lang');
+        try { localStorage.setItem('tcLang', l); } catch (err) {}
+        apply(l);
+      });
+    }
+  })();
+</script>
 </body>
 </html>
